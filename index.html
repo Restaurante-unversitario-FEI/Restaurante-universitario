@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script src="assets/js/script.js" defer></script>
+    <title>Cardápio - Restaurante Universitário</title>
+</head>
+<body>
+    <header class="cabecalho">
+        <h1>🍽️ Restaurante Universitário</h1>
+        <p class="subtitulo">Cardápio do Dia - Segunda-feira, 21 de Outubro</p>
+        <button class="botao-carrinho" onclick="alternarCarrinho()">
+            🛒 Carrinho (<span id="cart-count">0</span>)
+        </button>
+    </header>
+
+    <nav class="barra-navegacao">
+        <div class="container-navegacao">
+            <ul class="menu-navegacao">
+                <li class="item-navegacao">
+                    <a href="#entradas" class="link-navegacao" onclick="rolarParaSecao('entradas')">🥗 Entradas</a>
+                </li>
+                <li class="item-navegacao">
+                    <a href="#pratos-principais" class="link-navegacao" onclick="rolarParaSecao('pratos-principais')">🍖 Pratos Principais</a>
+                </li>
+                <li class="item-navegacao">
+                    <a href="#acompanhamentos" class="link-navegacao" onclick="rolarParaSecao('acompanhamentos')">🍚 Acompanhamentos</a>
+                </li>
+                <li class="item-navegacao">
+                    <a href="#sobremesas" class="link-navegacao" onclick="rolarParaSecao('sobremesas')">🍰 Sobremesas</a>
+                </li>
+                <li class="item-navegacao">
+                    <a href="#bebidas" class="link-navegacao" onclick="rolarParaSecao('bebidas')">🥤 Bebidas</a>
+                </li>
+                <li class="item-navegacao">
+                    <a href="#combos" class="link-navegacao" onclick="rolarParaSecao('combos')">🍽️ Combos</a>
+                </li>
+            </ul>
+            <div class="alternador-navegacao" onclick="alternarMenuMobile()">
+                <span class="barra"></span>
+                <span class="barra"></span>
+                <span class="barra"></span>
+            </div>
+        </div>
+    </nav>
+
+    <div id="cart-panel" class="painel-carrinho">
+        <div class="cabecalho-carrinho">
+            <h2>🛒 Seu Carrinho</h2>
+            <button class="fechar-carrinho" onclick="alternarCarrinho()">✖</button>
+        </div>
+        <div id="cart-items" class="itens-carrinho">
+            <p class="carrinho-vazio">Seu carrinho está vazio</p>
+        </div>
+        <div class="rodape-carrinho">
+            <div class="total-carrinho">
+                <strong>Total: R$ <span id="cart-total">0,00</span></strong>
+            </div>
+            <button class="limpar-carrinho" onclick="limparCarrinho()">Limpar Carrinho</button>
+            <button class="botao-finalizar" onclick="finalizarPedido()">Finalizar Pedido</button>
+        </div>
+    </div>
+
+    <div id="cart-overlay" class="sobreposicao-carrinho" onclick="alternarCarrinho()"></div>
+
+    <main class="conteudo-principal">
+        <section id="entradas" class="secao-menu">
+            <h2>🥗 Entrada</h2>
+            <div class="itens-menu">
+                <div class="item-menu">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=300&h=200&fit=crop&crop=center" alt="Salada Verde" class="imagem-menu">
+                    <h3>Salada Verde</h3>
+                    <p>Alface, rúcula, tomate cereja e pepino</p>
+                    <span class="preco">R$ 3,50</span>
+                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Salada Verde', 3.50)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="item-menu">
+                    <img src="https://images.unsplash.com/photo-1505253213348-cd54c92b37ea?w=300&h=200&fit=crop&crop=center" alt="Salada de Batata" class="imagem-menu">
+                    <h3>Salada de Batata</h3>
+                    <p>Batata cozida, maionese, cenoura e ervilha</p>
+                    <span class="preco">R$ 4,00</span>
+                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Salada de Batata', 4.00)">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="pratos-principais" class="secao-menu">
+            <h2>🍖 Prato Principal</h2>
+            <div class="itens-menu">
+                <div class="item-menu destaque">
+                    <img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=300&h=200&fit=crop&crop=center" alt="Filé de Frango Grelhado" class="imagem-menu">
+                    <h3>Filé de Frango Grelhado</h3>
+                    <p>Frango grelhado com temperos especiais</p>
+                    <span class="preco">R$ 12,00</span>
+                    <span class="distintivo">Mais Pedido</span>
+                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Filé de Frango Grelhado', 12.00)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="item-menu">
+                    <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=300&h=200&fit=crop&crop=center" alt="Carne Assada" class="imagem-menu">
+                    <h3>Carne Assada</h3>
+                    <p>Carne bovina assada no forno com molho especial</p>
+                    <span class="preco">R$ 14,00</span>
+                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Carne Assada', 14.00)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="item-menu">
+                    <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=300&h=200&fit=crop&crop=center" alt="Peixe ao Molho" class="imagem-menu">
+                    <h3>Peixe ao Molho</h3>
+                    <p>Filé de peixe com molho de tomate e ervas</p>
+                    <span class="preco">R$ 13,50</span>
+                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Peixe ao Molho', 13.50)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="item-menu vegetariano">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=300&h=200&fit=crop&crop=center" alt="Lasanha de Berinjela" class="imagem-menu">
+                    <h3>Lasanha de Berinjela</h3>
+                    <p>Lasanha vegetarianoa com queijo e molho de tomate</p>
+                    <span class="preco">R$ 11,00</span>
+                    <span class="badge vegetariano-badge">Vegetariano</span>
+                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Lasanha de Berinjela', 11.00)">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="acompanhamentos" class="secao-menu">
+            <h2>🍚 Acompanhamentos</h2>
+            <div class="item-menus">
+                <div class="item-menu">
+                    <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=300&h=200&fit=crop&crop=center" alt="Arroz Branco" class="imagem-menu">
+                    <h3>Arroz Branco</h3>
+                    <p>Arroz tradicional temperado</p>
+                    <span class="preco">R$ 2,50</span>
+                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Arroz Branco', 2.50)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="item-menu">
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=300&h=200&fit=crop&crop=center" alt="Feijão Preto" class="imagem-menu">
+                    <h3>Feijão Preto</h3>
+                    <p>Feijão temperado com bacon e temperos</p>
+                    <span class="preco">R$ 3,00</span>
+                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Feijão Preto', 3.00)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="item-menu">
+                    <img src="https://images.unsplash.com/photo-1553978297-833d09932d39?w=300&h=200&fit=crop&crop=center" alt="Purê de Batata" class="imagem-menu">
+                    <h3>Purê de Batata</h3>
+                    <p>Purê cremoso de batata com manteiga</p>
+                    <span class="preco">R$ 4,50</span>
+                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Purê de Batata', 4.50)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="item-menu">
+                    <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=300&h=200&fit=crop&crop=center" alt="Legumes Refogados" class="imagem-menu">
+                    <h3>Legumes Refogados</h3>
+                    <p>Mix de legumes frescos refogados</p>
+                    <span class="preco">R$ 5,00</span>
+                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Legumes Refogados', 5.00)">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="sobremesas" class="secao-menu">
+            <h2>🍰 Sobremesas</h2>
+            <div class="item-menus">
+                <div class="item-menu">
+                    <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=300&h=200&fit=crop&crop=center" alt="Pudim de Leite" class="imagem-menu">
+                    <h3>Pudim de Leite</h3>
+                    <p>Pudim caseiro com calda de caramelo</p>
+                    <span class="preco">R$ 4,50</span>
+                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Pudim de Leite', 4.50)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="item-menu">
+                    <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=300&h=200&fit=crop&crop=center" alt="Gelatina" class="imagem-menu">
+                    <h3>Gelatina</h3>
+                    <p>Gelatina colorida sabor morango</p>
+                    <span class="preco">R$ 2,00</span>
+                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Gelatina', 2.00)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="item-menu">
+                    <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=300&h=200&fit=crop&crop=center" alt="Fruta da Época" class="imagem-menu">
+                    <h3>Fruta da Época</h3>
+                    <p>Seleção de frutas frescas da estação</p>
+                    <span class="preco">R$ 3,00</span>
+                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Fruta da Época', 3.00)">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="bebidas" class="secao-menu">
+            <h2>🥤 Bebidas</h2>
+            <div class="item-menus">
+                <div class="item-menu">
+                    <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=300&h=200&fit=crop&crop=center" alt="Suco Natural" class="imagem-menu">
+                    <h3>Suco Natural</h3>
+                    <p>Laranja, limão ou maracujá</p>
+                    <span class="preco">R$ 3,50</span>
+                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Suco Natural', 3.50)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="item-menu">
+                    <img src="https://images.unsplash.com/photo-1581636625402-29b2a704ef13?w=300&h=200&fit=crop&crop=center" alt="Refrigerante" class="imagem-menu">
+                    <h3>Refrigerante</h3>
+                    <p>Coca-Cola, Guaraná ou Sprite</p>
+                    <span class="preco">R$ 4,00</span>
+                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Refrigerante', 4.00)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="item-menu">
+                    <img src="https://images.unsplash.com/photo-1523362628745-0c100150b504?w=300&h=200&fit=crop&crop=center" alt="Água" class="imagem-menu">
+                    <h3>Água</h3>
+                    <p>Água mineral 500ml</p>
+                    <span class="preco">R$ 2,00</span>
+                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Água', 2.00)">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="combos" class="secao-combo">
+            <h2>🍽️ Combos Especiais</h2>
+            <div class="itens-combo">
+                <div class="item-combo">
+                    <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=300&h=200&fit=crop&crop=center" alt="Combo Estudante" class="imagem-combo">
+                    <h3>Combo Estudante</h3>
+                    <p>Prato principal + arroz + feijão + suco</p>
+                    <span class="preco-combo">R$ 18,00</span>
+                    <span class="economia">Economize R$ 3,00!</span>
+                    <button class="botao-combo" onclick="adicionarAoCarrinho('Combo Estudante', 18.00)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="item-combo">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=300&h=200&fit=crop&crop=center" alt="Combo Completo" class="imagem-combo">
+                    <h3>Combo Completo</h3>
+                    <p>Entrada + prato principal + acompanhamento + sobremesa + bebida</p>
+                    <span class="preco-combo">R$ 25,00</span>
+                    <span class="economia">Economize R$ 5,00!</span>
+                    <button class="botao-combo" onclick="adicionarAoCarrinho('Combo Completo', 25.00)">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="informacoes">
+            <h3>📍 Localização</h3>
+            <p>Campus Central - Bloco A, Térreo</p>
+        </div>
+        <div class="informacoes">
+            <h3>🕒 Horário de Funcionamento</h3>
+            <p>Segunda a Sexta: 11:00 - 14:00</p>
+            <p>Sábado: 11:30 - 13:30</p>
+        </div>
+        <div class="informacoes">
+            <h3>📞 Contato</h3>
+            <p>Tel: (11) 1234-5678</p>
+            <p>Email: restaurante@universidade.edu.br</p>
+        </div>
+    </footer>
+</body>
+</html>
+
+
+
+
