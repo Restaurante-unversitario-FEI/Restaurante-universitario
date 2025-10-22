@@ -11,9 +11,11 @@
     <header class="cabecalho">
         <h1>🍽️ Restaurante Universitário</h1>
         <p class="subtitulo">Cardápio do Dia - Segunda-feira, 21 de Outubro</p>
-        <button class="botao-carrinho" onclick="alternarCarrinho()">
-            🛒 Carrinho (<span id="cart-count">0</span>)
-        </button>
+        <div class="botoes-cabecalho">
+            <button class="botao-usuario" onclick="alternarModalUsuario()" id="botao-usuario">
+                👤 <span id="nome-usuario">Entrar</span>
+            </button>
+        </div>
     </header>
 
     <nav class="barra-navegacao">
@@ -64,6 +66,64 @@
     </div>
 
     <div id="cart-overlay" class="sobreposicao-carrinho" onclick="alternarCarrinho()"></div>
+
+    <div id="modal-usuario" class="modal-usuario">
+        <div class="conteudo-modal-usuario">
+            <span class="fechar-modal" onclick="alternarModalUsuario()">&times;</span>
+
+            <div id="formulario-login" class="formulario-ativo">
+                <h2>🔐 Entrar</h2>
+                <form id="form-login" onsubmit="fazerLogin(event)">
+                    <div class="grupo-input">
+                        <input type="email" id="email-login" placeholder="Email" required>
+                    </div>
+                    <div class="grupo-input">
+                        <input type="password" id="senha-login" placeholder="Senha" required>
+                    </div>
+                    <button type="submit" class="botao-formulario">Entrar</button>
+                </form>
+                <p class="alternar-formulario">
+                    Não tem conta? <a href="#" onclick="alternarFormulario()">Cadastre-se</a>
+                </p>
+            </div>
+
+            <div id="formulario-cadastro" class="formulario-inativo">
+                <h2>📝 Cadastrar</h2>
+                <form id="form-cadastro" onsubmit="fazerCadastro(event)">
+                    <div class="grupo-input">
+                        <input type="text" id="nome-cadastro" placeholder="Nome completo" required>
+                    </div>
+                    <div class="grupo-input">
+                        <input type="email" id="email-cadastro" placeholder="Email" required>
+                    </div>
+                    <div class="grupo-input">
+                        <input type="password" id="senha-cadastro" placeholder="Senha" required>
+                    </div>
+                    <div class="grupo-input">
+                        <input type="password" id="confirmar-senha" placeholder="Confirmar senha" required>
+                    </div>
+                    <button type="submit" class="botao-formulario">Cadastrar</button>
+                </form>
+                <p class="alternar-formulario">
+                    Já tem conta? <a href="#" onclick="alternarFormulario()">Entre aqui</a>
+                </p>
+            </div>
+
+            <div id="perfil-usuario" class="formulario-inativo">
+                <h2>👤 Meu Perfil</h2>
+                <div class="info-usuario">
+                    <p><strong>Nome:</strong> <span id="perfil-nome"></span></p>
+                    <p><strong>Email:</strong> <span id="perfil-email"></span></p>
+                </div>
+                <button class="botao-formulario botao-sair" onclick="fazerLogout()">Sair</button>
+            </div>
+        </div>
+    </div>
+
+    <button class="botao-carrinho-flutuante" onclick="alternarCarrinho()" id="botao-carrinho-flutuante">
+        <span class="icone-carrinho">🛒</span>
+        <span class="contador-carrinho" id="cart-count">0</span>
+    </button>
 
     <main class="conteudo-principal">
         <section id="entradas" class="secao-menu">

@@ -35,6 +35,33 @@ body {
     margin-bottom: 1rem;
 }
 
+.botoes-cabecalho {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.botao-usuario {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+}
+
+.botao-usuario:hover {
+    background: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+}
+
 .botao-carrinho {
     background: #ffd700;
     color: #014fc4;
@@ -49,9 +76,78 @@ body {
 }
 
 .botao-carrinho:hover {
-    background: #fff;
+    background: #ffed4e;
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+}
+
+/* Botão Flutuante do Carrinho */
+.botao-carrinho-flutuante {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+    color: #014fc4;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+    z-index: 10001;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+}
+
+.botao-carrinho-flutuante:hover {
+    transform: translateY(-3px) scale(1.1);
+    box-shadow: 0 12px 35px rgba(255, 215, 0, 0.6);
+    background: linear-gradient(135deg, #ffed4e 0%, #ffd700 100%);
+}
+
+.botao-carrinho-flutuante:active {
+    transform: translateY(-1px) scale(1.05);
+}
+
+.icone-carrinho {
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+.contador-carrinho {
+    font-size: 0.8rem;
+    font-weight: bold;
+    line-height: 1;
+    min-height: 12px;
+}
+
+.botao-carrinho-flutuante.tem-itens {
+    animation: pulse 2s infinite;
+}
+
+.botao-carrinho-flutuante.carrinho-aberto {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.8);
+    transition: all 0.3s ease;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+    }
+    50% {
+        box-shadow: 0 8px 25px rgba(255, 215, 0, 0.8);
+    }
+    100% {
+        box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+    }
 }
 
 /* Navbar */
@@ -151,7 +247,7 @@ body {
     background: rgba(1, 79, 196, 0.95);
     backdrop-filter: blur(10px);
     border-left: 2px solid rgba(255, 255, 255, 0.2);
-    z-index: 1000;
+    z-index: 1001;
     transition: right 0.3s ease;
     display: flex;
     flex-direction: column;
@@ -168,7 +264,7 @@ body {
     width: 100%;
     height: 100%;
     background: rgba(0, 0, 0, 0.5);
-    z-index: 999;
+    z-index: 1000;
     opacity: 0;
     visibility: hidden;
     transition: all 0.3s ease;
@@ -627,6 +723,38 @@ body {
         font-size: 1rem;
     }
     
+    .botoes-cabecalho {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .botao-usuario {
+        width: 100%;
+        max-width: 280px;
+    }
+    
+    .botao-carrinho-flutuante {
+        bottom: 20px;
+        right: 20px;
+        width: 60px;
+        height: 60px;
+        font-size: 1.3rem;
+    }
+    
+    .icone-carrinho {
+        font-size: 1.1rem;
+    }
+    
+    .contador-carrinho {
+        font-size: 0.7rem;
+    }
+    
+    .conteudo-modal-usuario {
+        width: 95%;
+        margin: 10% auto;
+        padding: 1.5rem;
+    }
+    
     .conteudo-principal {
         padding: 1rem;
     }
@@ -762,6 +890,179 @@ body {
     .painel-carrinho {
         width: 100vw;
     }
+}
+
+/* Feedback de adição ao carrinho */
+.feedback-adicao-carrinho {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #28a745;
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+    z-index: 10000;
+    animation: slideInRight 0.3s ease-out, fadeOut 0.3s ease-in 1.7s forwards;
+}
+
+.feedback-erro {
+    background: #dc3545 !important;
+    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3) !important;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+/* Modal de Usuário */
+.modal-usuario {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+}
+
+.modal-usuario.ativo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.conteudo-modal-usuario {
+    background: linear-gradient(135deg, #014fc4 0%, #0066ff 100%);
+    margin: 15% auto;
+    padding: 2rem;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    color: white;
+}
+
+.fechar-modal {
+    color: white;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.fechar-modal:hover {
+    color: #ffd700;
+}
+
+.formulario-ativo {
+    display: block;
+}
+
+.formulario-inativo {
+    display: none;
+}
+
+.conteudo-modal-usuario h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: white;
+}
+
+.grupo-input {
+    margin-bottom: 1rem;
+}
+
+.grupo-input input {
+    width: 100%;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+}
+
+.grupo-input input:focus {
+    outline: none;
+    background: white;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.botao-formulario {
+    width: 100%;
+    padding: 0.8rem;
+    background: #ffd700;
+    color: #014fc4;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 1rem;
+}
+
+.botao-formulario:hover {
+    background: #ffed4e;
+    transform: translateY(-1px);
+}
+
+.botao-sair {
+    background: #dc3545 !important;
+    color: white !important;
+}
+
+.botao-sair:hover {
+    background: #c82333 !important;
+}
+
+.alternar-formulario {
+    text-align: center;
+    margin-top: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.alternar-formulario a {
+    color: #ffd700;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.alternar-formulario a:hover {
+    text-decoration: underline;
+}
+
+.info-usuario {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.info-usuario p {
+    margin-bottom: 0.5rem;
 }
 
 
