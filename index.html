@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="assets/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
     <script src="assets/js/script.js" defer></script>
     <title>Cardápio - Restaurante Universitário</title>
 </head>
@@ -71,51 +73,123 @@
         <div class="conteudo-modal-usuario">
             <span class="fechar-modal" onclick="alternarModalUsuario()">&times;</span>
 
-            <div id="formulario-login" class="formulario-ativo">
-                <h2>🔐 Entrar</h2>
-                <form id="form-login" onsubmit="fazerLogin(event)">
+            <div id="formulario-registro" class="formulario-ativo">
+                <h2>🎓 Entrar com Registro</h2>
+                <p class="descricao-registro">Digite seu número de registro de aluno:</p>
+                <form id="form-registro" onsubmit="verificarRegistro(event)">
                     <div class="grupo-input">
-                        <input type="email" id="email-login" placeholder="Email" required>
-                    </div>
-                    <div class="grupo-input">
-                        <input type="password" id="senha-login" placeholder="Senha" required>
+                        <input type="text" id="numero-registro" placeholder="Ex: 2024001234" required pattern="[0-9]{10}" title="Digite um registro válido com 10 dígitos">
                     </div>
                     <button type="submit" class="botao-formulario">Entrar</button>
                 </form>
-                <p class="alternar-formulario">
-                    Não tem conta? <a href="#" onclick="alternarFormulario()">Cadastre-se</a>
-                </p>
-            </div>
-
-            <div id="formulario-cadastro" class="formulario-inativo">
-                <h2>📝 Cadastrar</h2>
-                <form id="form-cadastro" onsubmit="fazerCadastro(event)">
-                    <div class="grupo-input">
-                        <input type="text" id="nome-cadastro" placeholder="Nome completo" required>
-                    </div>
-                    <div class="grupo-input">
-                        <input type="email" id="email-cadastro" placeholder="Email" required>
-                    </div>
-                    <div class="grupo-input">
-                        <input type="password" id="senha-cadastro" placeholder="Senha" required>
-                    </div>
-                    <div class="grupo-input">
-                        <input type="password" id="confirmar-senha" placeholder="Confirmar senha" required>
-                    </div>
-                    <button type="submit" class="botao-formulario">Cadastrar</button>
-                </form>
-                <p class="alternar-formulario">
-                    Já tem conta? <a href="#" onclick="alternarFormulario()">Entre aqui</a>
-                </p>
             </div>
 
             <div id="perfil-usuario" class="formulario-inativo">
                 <h2>👤 Meu Perfil</h2>
                 <div class="info-usuario">
                     <p><strong>Nome:</strong> <span id="perfil-nome"></span></p>
-                    <p><strong>Email:</strong> <span id="perfil-email"></span></p>
+                    <p><strong>Registro:</strong> <span id="perfil-registro"></span></p>
                 </div>
-                <button class="botao-formulario botao-sair" onclick="fazerLogout()">Sair</button>
+                <div class="acoes-perfil">
+                    <button class="botao-formulario botao-pedidos-ativo" onclick="acompanharPedido()">📱 Meus Pedidos</button>
+                    <button class="botao-formulario botao-historico" onclick="abrirHistoricoPedidos()">📋 Histórico</button>
+                    <button class="botao-formulario botao-sair" onclick="fazerLogout()">Sair</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-nome-completo" class="modal-usuario">
+        <div class="conteudo-modal-usuario">
+            <h2>📝 Complete seu Cadastro</h2>
+            <p class="descricao-cadastro">Registro não encontrado. Para continuar, informe seu nome completo:</p>
+            <form id="form-nome-completo" onsubmit="completarCadastro(event)">
+                <div class="grupo-input">
+                    <input type="text" id="nome-completo" placeholder="Nome completo" required minlength="3">
+                </div>
+                <div class="botoes-cadastro">
+                    <button type="button" class="botao-formulario botao-cancelar" onclick="cancelarCadastro()">Cancelar</button>
+                    <button type="submit" class="botao-formulario">Confirmar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-pedido-finalizado" class="modal-usuario">
+        <div class="conteudo-modal-pedido">
+            <h2>🎉 Pedido Realizado!</h2>
+            <div class="info-pedido">
+                <div class="numero-pedido">
+                    <span>Pedido #</span><span id="numero-pedido-display">000001</span>
+                </div>
+                <div class="status-pedido">
+                    <span class="status preparando" id="status-atual">🍳 Preparando</span>
+                </div>
+            </div>
+            
+            <div class="qr-code-section">
+                <h3>📱 Para Pagamento e Retirada</h3>
+                <div class="qr-container">
+                    <canvas id="qrcode-canvas"></canvas>
+                </div>
+                <p class="instrucoes-qr">
+                    <strong>🏪 Apresente este QR Code no caixa para:</strong><br>
+                    • Efetuar o pagamento<br>
+                    • Retirar seu pedido quando estiver pronto
+                </p>
+            </div>
+            
+            <div class="detalhes-pedido">
+                <div class="cliente-pedido">
+                    <h3>👤 Cliente</h3>
+                    <p><strong>Nome:</strong> <span id="cliente-nome"></span></p>
+                    <p><strong>Registro:</strong> <span id="cliente-registro"></span></p>
+                </div>
+                
+                <div class="itens-pedido">
+                    <h3>🍽️ Itens do Pedido</h3>
+                    <div id="lista-itens-pedido"></div>
+                </div>
+                
+                <div class="total-pedido">
+                    <h3>💰 Total: R$ <span id="total-pedido-display">0,00</span></h3>
+                </div>
+                
+                <div class="tempo-estimado">
+                    <h3>⏱️ Tempo Estimado</h3>
+                    <p class="tempo-preparo">15-20 minutos</p>
+                </div>
+            </div>
+            
+            <div class="acoes-pedido">
+                <button class="botao-formulario botao-acompanhar" onclick="acompanharPedido()">📱 Acompanhar Pedido</button>
+                <button class="botao-formulario botao-ok" onclick="fecharModalPedido()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-historico-pedidos" class="modal-usuario">
+        <div class="conteudo-modal-historico">
+            <div class="cabecalho-historico">
+                <h2>📋 Meus Pedidos</h2>
+                <span class="fechar-modal" onclick="fecharHistoricoPedidos()">&times;</span>
+            </div>
+            
+            <div id="lista-historico-pedidos" class="lista-historico">
+                <p class="sem-pedidos">Você ainda não fez nenhum pedido.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-acompanhar-pedido" class="modal-usuario">
+        <div class="conteudo-modal-acompanhar">
+            <div class="cabecalho-acompanhar">
+                <h2>📱 Acompanhar Pedidos</h2>
+                <span class="fechar-modal" onclick="fecharAcompanharPedido()">&times;</span>
+            </div>
+            
+            <div id="pedidos-em-aberto" class="pedidos-em-aberto">
+                <p class="sem-pedidos-abertos">Nenhum pedido em aberto no momento.</p>
             </div>
         </div>
     </div>
