@@ -62,6 +62,25 @@ body {
     box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
 }
 
+.botao-pedidos {
+    background: #17a2b8;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(23, 162, 184, 0.3);
+}
+
+.botao-pedidos:hover {
+    background: #138496;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(23, 162, 184, 0.4);
+}
+
 .botao-carrinho {
     background: #ffd700;
     color: #014fc4;
@@ -478,10 +497,97 @@ body {
     text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
 }
 
-.itens-menu {
+.item-menus {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 1.5rem;
+}
+
+.badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.vegetariano-badge {
+    background: #4CAF50;
+    color: white;
+}
+
+.economia {
+    background: #4CAF50;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.subtitulo {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    font-weight: 300;
+    margin-bottom: 1rem;
+}
+
+.informacoes {
+    text-align: center;
+}
+
+.informacoes h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: #ffd700;
+}
+
+.informacoes p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 0.5rem;
+}
+
+.controles-item-carrinho {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.controles-item-carrinho button {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: #fff;
+    padding: 0.3rem 0.8rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.controles-item-carrinho button:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.info-item-carrinho h4 {
+    color: #fff;
+    margin: 0 0 0.5rem 0;
+}
+
+.info-item-carrinho p {
+    color: #ffd700;
+    margin: 0;
+    font-weight: bold;
+}
+
+.empty-cart {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.7);
+    font-style: italic;
+    margin-top: 2rem;
 }
 
 .item-menu {
@@ -990,6 +1096,26 @@ body {
     color: white;
 }
 
+.descricao-registro {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.descricao-cadastro {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.95rem;
+    line-height: 1.4;
+    background: rgba(255, 215, 0, 0.1);
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid #ffd700;
+}
+
 .grupo-input {
     margin-bottom: 1rem;
 }
@@ -1002,12 +1128,22 @@ body {
     font-size: 1rem;
     background: rgba(255, 255, 255, 0.9);
     color: #333;
+    transition: all 0.3s ease;
 }
 
 .grupo-input input:focus {
     outline: none;
     background: white;
     box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    transform: translateY(-1px);
+}
+
+.grupo-input input:invalid {
+    border: 2px solid #ff6b6b;
+}
+
+.grupo-input input:valid {
+    border: 2px solid #4CAF50;
 }
 
 .botao-formulario {
@@ -1029,6 +1165,12 @@ body {
     transform: translateY(-1px);
 }
 
+.botao-formulario:disabled {
+    background: rgba(255, 215, 0, 0.5);
+    cursor: not-allowed;
+    transform: none;
+}
+
 .botao-sair {
     background: #dc3545 !important;
     color: white !important;
@@ -1036,6 +1178,25 @@ body {
 
 .botao-sair:hover {
     background: #c82333 !important;
+}
+
+.botao-cancelar {
+    background: #6c757d !important;
+    color: white !important;
+    margin-right: 0.5rem;
+}
+
+.botao-cancelar:hover {
+    background: #5a6268 !important;
+}
+
+.botoes-cadastro {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.botoes-cadastro .botao-formulario {
+    margin-bottom: 0;
 }
 
 .alternar-formulario {
@@ -1061,8 +1222,797 @@ body {
     margin-bottom: 1rem;
 }
 
-.info-usuario p {
+/* Ações do perfil */
+.acoes-perfil {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.botao-historico {
+    background: #17a2b8 !important;
+    color: white !important;
+}
+
+.botao-historico:hover {
+    background: #138496 !important;
+}
+
+/* Modal de Pedido Finalizado */
+.conteudo-modal-pedido {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    margin: 5% auto;
+    padding: 2rem;
+    border-radius: 15px;
+    width: 95%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    color: white;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.info-pedido {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.numero-pedido {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: #fff;
+}
+
+.numero-pedido span:first-child {
+    font-size: 1.2rem;
+    opacity: 0.8;
+}
+
+.numero-pedido span:last-child {
+    color: #ffd700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.status-pedido {
+    margin-bottom: 1rem;
+}
+
+.status {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.status.preparando {
+    background: #fd7e14;
+    color: white;
+}
+
+.status.pronto {
+    background: #28a745;
+    color: white;
+}
+
+.status.entregue {
+    background: #6c757d;
+    color: white;
+}
+
+.detalhes-pedido {
+    margin-bottom: 2rem;
+}
+
+.detalhes-pedido h3 {
+    color: #ffd700;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+    padding-bottom: 0.5rem;
+}
+
+.cliente-pedido, .itens-pedido, .total-pedido, .tempo-estimado {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.cliente-pedido p, .tempo-estimado p {
     margin-bottom: 0.5rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.item-pedido-finalizado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.item-pedido-finalizado:last-child {
+    border-bottom: none;
+}
+
+.quantidade {
+    font-weight: bold;
+    color: #ffd700;
+    min-width: 40px;
+}
+
+.nome-item {
+    flex: 1;
+    margin: 0 1rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.preco-item {
+    font-weight: bold;
+    color: #fff;
+}
+
+.total-pedido h3 {
+    text-align: center;
+    font-size: 1.3rem;
+    margin: 0;
+    border: none;
+    padding: 0;
+}
+
+.tempo-preparo {
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #ffd700;
+    margin: 0;
+}
+
+.acoes-pedido {
+    text-align: center;
+}
+
+.botao-ok {
+    background: #ffd700 !important;
+    color: #28a745 !important;
+    font-size: 1.1rem;
+    padding: 1rem 2rem;
+}
+
+.botao-ok:hover {
+    background: #ffed4e !important;
+}
+
+/* Seção QR Code */
+.qr-code-section {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    text-align: center;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+.qr-code-section h3 {
+    color: #ffd700;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.qr-container {
+    background: white;
+    border-radius: 10px;
+    padding: 1rem;
+    display: inline-block;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.qr-container canvas {
+    display: block;
+}
+
+.instrucoes-qr {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+    line-height: 1.4;
+    background: rgba(255, 215, 0, 0.1);
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid #ffd700;
+}
+
+.botao-acompanhar {
+    background: #17a2b8 !important;
+    color: white !important;
+    margin-right: 0.5rem;
+}
+
+.botao-acompanhar:hover {
+    background: #138496 !important;
+}
+
+/* Modal de Acompanhar Pedidos */
+.conteudo-modal-acompanhar {
+    background: linear-gradient(135deg, #014fc4 0%, #0066ff 100%);
+    margin: 3% auto;
+    padding: 0;
+    border-radius: 15px;
+    width: 95%;
+    max-width: 700px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    color: white;
+    max-height: 85vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.cabecalho-acompanhar {
+    padding: 1.5rem;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.cabecalho-acompanhar h2 {
+    margin: 0;
+    color: white;
+}
+
+.pedidos-em-aberto {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+}
+
+.sem-pedidos-abertos {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.7);
+    font-style: italic;
+    padding: 2rem;
+}
+
+.pedido-em-aberto {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.pedido-em-aberto:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.cabecalho-pedido-aberto {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.numero-pedido-aberto {
+    font-weight: bold;
+    color: #ffd700;
+    font-size: 1.2rem;
+}
+
+.status-pedido-aberto {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.status-pedido-aberto.preparando {
+    background: #fd7e14;
+    color: white;
+    animation: pulse-status 2s infinite;
+}
+
+.status-pedido-aberto.pronto {
+    background: #28a745;
+    color: white;
+    animation: blink-ready 1s infinite;
+}
+
+@keyframes pulse-status {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+@keyframes blink-ready {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0.8; }
+}
+
+.info-pedido-aberto {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.total-pedido-aberto {
+    color: #ffd700;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.tempo-pedido {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.qr-code-pequeno {
+    background: white;
+    border-radius: 8px;
+    padding: 0.5rem;
+    display: inline-block;
+    margin: 1rem 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.qr-code-pequeno:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.qr-code-pequeno p {
+    margin: 0.5rem 0 0 0;
+    font-size: 0.8rem;
+    color: #014fc4;
+    font-weight: bold;
+}
+
+.itens-resumo {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.item-tag {
+    background: rgba(255, 215, 0, 0.2);
+    color: #ffd700;
+    padding: 0.3rem 0.6rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border: 1px solid rgba(255, 215, 0, 0.4);
+}
+
+.alerta-pronto {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+    text-align: center;
+    font-weight: bold;
+    animation: pulse-alert 1.5s infinite;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+@keyframes pulse-alert {
+    0%, 100% { 
+        background: linear-gradient(135deg, #28a745, #20c997);
+        transform: scale(1);
+    }
+    50% { 
+        background: linear-gradient(135deg, #20c997, #28a745);
+        transform: scale(1.02);
+    }
+}
+
+/* Modal QR Code Grande */
+.conteudo-modal-qr-grande {
+    background: linear-gradient(135deg, #014fc4 0%, #0066ff 100%);
+    margin: 10% auto;
+    padding: 2rem;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    color: white;
+    text-align: center;
+}
+
+.cabecalho-qr-grande {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.cabecalho-qr-grande h2 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.qr-container-grande {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    display: inline-block;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.instrucoes-qr-grande {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1rem;
+    border-radius: 10px;
+    line-height: 1.4;
+}
+
+.instrucoes-qr-grande p {
+    margin: 0.5rem 0;
+}
+
+/* Status com cores diferentes */
+.status.pronto {
+    background: #28a745;
+    color: white;
+    animation: ready-glow 2s infinite;
+}
+
+@keyframes ready-glow {
+    0%, 100% { box-shadow: 0 0 10px rgba(40, 167, 69, 0.5); }
+    50% { box-shadow: 0 0 20px rgba(40, 167, 69, 0.8); }
+}
+
+.status.entregue {
+    background: #6c757d;
+    color: white;
+}
+
+.status.cancelado {
+    background: #dc3545;
+    color: white;
+}
+
+/* Modal de Histórico de Pedidos */
+.conteudo-modal-historico {
+    background: linear-gradient(135deg, #014fc4 0%, #0066ff 100%);
+    margin: 5% auto;
+    padding: 0;
+    border-radius: 15px;
+    width: 95%;
+    max-width: 600px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    color: white;
+    max-height: 80vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.cabecalho-historico {
+    padding: 1.5rem;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.cabecalho-historico h2 {
+    margin: 0;
+    color: white;
+}
+
+.lista-historico {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+}
+
+.sem-pedidos {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.7);
+    font-style: italic;
+    padding: 2rem;
+}
+
+.pedido-historico {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.pedido-historico:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+.cabecalho-pedido-historico {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.numero-pedido-historico {
+    font-weight: bold;
+    color: #ffd700;
+    font-size: 1.1rem;
+}
+
+.status-pedido-historico {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 15px;
+    font-weight: bold;
+}
+
+.status-pedido-historico.preparando {
+    background: #fd7e14;
+    color: white;
+}
+
+.status-pedido-historico.pronto {
+    background: #28a745;
+    color: white;
+}
+
+.status-pedido-historico.entregue {
+    background: #6c757d;
+    color: white;
+}
+
+.info-pedido-historico {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.data-pedido {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.total-pedido-historico {
+    color: #ffd700;
+    font-weight: bold;
+}
+
+.itens-pedido-historico {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.4;
+}
+
+.item-resumo {
+    display: inline-block;
+    margin-right: 0.5rem;
+}
+
+/* Responsividade para modais de pedido */
+@media (max-width: 768px) {
+    .conteudo-modal-pedido,
+    .conteudo-modal-historico,
+    .conteudo-modal-acompanhar {
+        width: 98%;
+        margin: 2% auto;
+    }
+    
+    .info-pedido {
+        padding: 1rem;
+    }
+    
+    .numero-pedido {
+        font-size: 1.5rem;
+    }
+    
+    .item-pedido-finalizado {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.3rem;
+    }
+    
+    .nome-item {
+        margin: 0;
+    }
+    
+    .acoes-perfil {
+        gap: 0.3rem;
+    }
+    
+    .botoes-cabecalho {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .botao-pedidos {
+        width: 100%;
+        max-width: 280px;
+    }
+    
+    .qr-container {
+        padding: 0.5rem;
+    }
+    
+    .qr-container canvas {
+        width: 150px !important;
+        height: 150px !important;
+    }
+    
+    .pedido-em-aberto {
+        padding: 1rem;
+    }
+    
+    .cabecalho-pedido-aberto {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .info-pedido-aberto {
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+    
+    .qr-code-pequeno {
+        margin: 0.5rem auto;
+        display: block;
+        width: fit-content;
+    }
+}
+
+@media (max-width: 480px) {
+    .conteudo-modal-pedido {
+        padding: 1.5rem;
+    }
+    
+    .detalhes-pedido h3 {
+        font-size: 1rem;
+    }
+    
+    .qr-code-section {
+        padding: 1rem;
+    }
+    
+    .qr-container canvas {
+        width: 120px !important;
+        height: 120px !important;
+    }
+    
+    .instrucoes-qr {
+        font-size: 0.8rem;
+        padding: 0.8rem;
+    }
+    
+    .acoes-pedido {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .botao-acompanhar {
+        margin-right: 0;
+    }
+    
+    .conteudo-modal-acompanhar {
+        width: 100%;
+        margin: 0;
+        height: 100vh;
+        border-radius: 0;
+    }
+    
+    .pedidos-em-aberto {
+        padding: 0.5rem;
+    }
+    
+    .item-tag {
+        font-size: 0.7rem;
+        padding: 0.2rem 0.4rem;
+    }
+    
+    .alerta-pronto {
+        padding: 0.8rem;
+        font-size: 0.9rem;
+    }
+    
+    .conteudo-modal-qr-grande {
+        width: 95%;
+        padding: 1.5rem;
+    }
+    
+    .cabecalho-qr-grande h2 {
+        font-size: 1.1rem;
+    }
+    
+    .qr-container-grande {
+        padding: 1rem;
+    }
+    
+    .qr-container-grande canvas {
+        width: 200px !important;
+        height: 200px !important;
+    }
+}
+
+/* Modal de Nome Completo - Styling específico */
+#modal-nome-completo .conteudo-modal-usuario {
+    border: 2px solid #ffd700;
+    animation: fadeInScale 0.3s ease-out;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Loading state para formulários */
+.loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid transparent;
+    border-top: 2px solid #ffd700;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsividade para modais */
+@media (max-width: 480px) {
+    .conteudo-modal-usuario {
+        width: 95%;
+        margin: 10% auto;
+        padding: 1.5rem;
+    }
+    
+    .botoes-cadastro {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .botoes-cadastro .botao-formulario {
+        margin-bottom: 0.5rem;
+    }
 }
 
 
