@@ -1,391 +1,289 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-br">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="assets/css/styles.css">
-    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
-    <script src="assets/js/script.js" defer></script>
-    <title>Cardápio - Restaurante Universitário</title>
+    <meta charset="utf-8">
+    <title>RU • FEI (RF1–RF13)</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-    <header class="cabecalho">
-        <h1>🍽️ Restaurante Universitário</h1>
-        <p class="subtitulo">Cardápio do Dia - Segunda-feira, 21 de Outubro</p>
-        <div class="botoes-cabecalho">
-            <button class="botao-usuario" onclick="alternarModalUsuario()" id="botao-usuario">
-                👤 <span id="nome-usuario">Entrar</span>
-            </button>
+    <header>
+        <div class="brand">RU • FEI</div>
+        <div class="row" style="gap:10px">
+            <button id="btnNotif" class="btn ghost small" type="button">🔔 <span id="notifCount">0</span></button>
+            <div id="userBadge" class="muted"></div>
         </div>
     </header>
 
-    <nav class="barra-navegacao">
-        <div class="container-navegacao">
-            <ul class="menu-navegacao">
-                <li class="item-navegacao">
-                    <a href="#entradas" class="link-navegacao" onclick="rolarParaSecao('entradas')">🥗 Entradas</a>
-                </li>
-                <li class="item-navegacao">
-                    <a href="#pratos-principais" class="link-navegacao" onclick="rolarParaSecao('pratos-principais')">🍖 Pratos Principais</a>
-                </li>
-                <li class="item-navegacao">
-                    <a href="#acompanhamentos" class="link-navegacao" onclick="rolarParaSecao('acompanhamentos')">🍚 Acompanhamentos</a>
-                </li>
-                <li class="item-navegacao">
-                    <a href="#sobremesas" class="link-navegacao" onclick="rolarParaSecao('sobremesas')">🍰 Sobremesas</a>
-                </li>
-                <li class="item-navegacao">
-                    <a href="#bebidas" class="link-navegacao" onclick="rolarParaSecao('bebidas')">🥤 Bebidas</a>
-                </li>
-                <li class="item-navegacao">
-                    <a href="#combos" class="link-navegacao" onclick="rolarParaSecao('combos')">🍽️ Combos</a>
-                </li>
-            </ul>
-            <div class="alternador-navegacao" onclick="alternarMenuMobile()">
-                <span class="barra"></span>
-                <span class="barra"></span>
-                <span class="barra"></span>
+    <main id="views">
+        <!-- LOGIN (RF1) -->
+        <section id="login" class="card active">
+            <h2>Entrar</h2>
+            <div class="pillRow" id="loginRole">
+                <button class="pill active" data-role="aluno" type="button">Aluno</button>
+                <button class="pill" data-role="funcionario" type="button">Funcionário</button>
+                <button class="pill" data-role="admin" type="button">Administrador</button>
             </div>
-        </div>
-    </nav>
-
-    <div id="cart-panel" class="painel-carrinho">
-        <div class="cabecalho-carrinho">
-            <h2>🛒 Seu Carrinho</h2>
-            <button class="fechar-carrinho" onclick="alternarCarrinho()">✖</button>
-        </div>
-        <div id="cart-items" class="itens-carrinho">
-            <p class="carrinho-vazio">Seu carrinho está vazio</p>
-        </div>
-        <div class="rodape-carrinho">
-            <div class="total-carrinho">
-                <strong>Total: R$ <span id="cart-total">0,00</span></strong>
+            <div class="form">
+                <input id="login-cpf" placeholder="CPF">
+                <input id="login-senha" type="password" placeholder="Senha">
+                <div class="row">
+                    <button id="btnLogin" class="btn" type="button">Entrar</button>
+                    <button id="goCadastro" class="btn ghost" type="button">Criar conta</button>
+                    <button id="forgot" class="btn ghost" type="button">Esqueci minha senha</button>
+                </div>
+                <p class="smallnote">A recuperação envia um “link” para seu e-mail institucional (simulado).</p>
             </div>
-            <button class="limpar-carrinho" onclick="limparCarrinho()">Limpar Carrinho</button>
-            <button class="botao-finalizar" onclick="finalizarPedido()">Finalizar Pedido</button>
-        </div>
-    </div>
+        </section>
 
-    <div id="cart-overlay" class="sobreposicao-carrinho" onclick="alternarCarrinho()"></div>
+        <!-- RESET PASSWORD LINK (RF1) -->
+        <section id="reset" class="card">
+            <div class="row">
+                <h2>Redefinir senha</h2><button class="btn ghost small" data-back="login" type="button">←
+                    Voltar</button>
+            </div>
+            <div class="form">
+                <input id="reset-token" placeholder="Token do e-mail (cole aqui)">
+                <input id="reset-new" type="password" placeholder="Nova senha">
+                <input id="reset-conf" type="password" placeholder="Confirmar nova senha">
+                <button id="reset-do" class="btn" type="button">Alterar senha</button>
+            </div>
+        </section>
 
-    <div id="modal-usuario" class="modal-usuario">
-        <div class="conteudo-modal-usuario">
-            <span class="fechar-modal" onclick="alternarModalUsuario()">&times;</span>
+        <!-- CADASTRO (RF1) -->
+        <section id="cadastro" class="card">
+            <div class="row">
+                <h2>Cadastro</h2>
+                <button class="btn ghost small" data-back="login" type="button">← Voltar</button>
+            </div>
+            <div class="pillRow" id="regRole">
+                <button class="pill active" data-role="aluno" type="button">Aluno</button>
+                <button class="pill" data-role="funcionario" type="button">Funcionário</button>
+                <button class="pill" data-role="admin" type="button">Administrador</button>
+            </div>
+            <div class="form">
+                <input id="cad-nome" placeholder="Nome completo">
+                <input id="cad-cpf" placeholder="CPF">
+                <input id="cad-email" placeholder="E-mail institucional (@fei.edu.br)">
+                <input id="cad-ra" placeholder="RA/Matrícula (obrigatório para Aluno)">
+                <input id="cad-senha" type="password" placeholder="Senha">
+                <input id="cad-confirm" type="password" placeholder="Confirmar senha">
+                <button id="btnCadastrar" class="btn" type="button">Cadastrar</button>
+            </div>
+        </section>
 
-            <div id="formulario-registro" class="formulario-ativo">
-                <h2>🎓 Entrar com Registro</h2>
-                <p class="descricao-registro">Digite seu número de registro de aluno:</p>
-                <form id="form-registro" onsubmit="verificarRegistro(event)">
-                    <div class="grupo-input">
-                        <input type="text" id="numero-registro" placeholder="Ex: 2024001234" required pattern="[0-9]{10}" title="Digite um registro válido com 10 dígitos">
+        <!-- HOME -->
+        <section id="home" class="card">
+            <h2>Bem-vindo, <span id="h-nome"></span>!</h2>
+            <p class="muted">Perfil: <strong id="h-role"></strong></p>
+            <h3>Menu</h3>
+            <div id="atalhos" class="grid"></div>
+            <div class="row">
+                <button id="sair" class="btn ghost small" type="button">Sair</button>
+            </div>
+        </section>
+
+        <!-- CARDÁPIO (RF2) -->
+        <section id="cardapio" class="card">
+            <div class="row">
+                <h2>Cardápio</h2>
+                <div class="row" style="gap:6px">
+                    <label class="muted">Dia:</label>
+                    <select id="day-select-cardapio"></select>
+                    <button id="verSemana" class="btn ghost small" type="button">Semana</button>
+                </div>
+                <button class="btn ghost small" data-back="home" type="button">← Voltar</button>
+            </div>
+            <div id="menu-list" class="list"></div>
+        </section>
+
+        <!-- SEMANA (RF2) -->
+        <section id="semana" class="card">
+            <div class="row">
+                <h2>Cardápio da Semana</h2><button class="btn ghost small" data-back="cardapio" type="button">←
+                    Voltar</button>
+            </div>
+            <div id="semana-grid" class="list"></div>
+        </section>
+
+        <!-- PEDIDO (RF3, RF4, RF11 simulado) -->
+        <section id="pedido" class="card">
+            <div class="row">
+                <h2>Fazer Pedido</h2>
+                <div class="row" style="gap:6px">
+                    <label class="muted">Dia:</label>
+                    <select id="day-select-pedido"></select>
+                </div>
+                <button class="btn ghost small" data-back="home" type="button">← Voltar</button>
+            </div>
+            <div class="twoCol">
+                <div>
+                    <h3>Itens</h3>
+                    <div id="pedido-menu" class="list"></div>
+                </div>
+                <div>
+                    <h3>Carrinho</h3>
+                    <div id="cart" class="list"></div>
+                    <div class="row">
+                        <div>Total: <strong id="total">R$ 0,00</strong></div>
+                        <button id="pagar" class="btn small" type="button">Pagamento</button>
                     </div>
-                    <button type="submit" class="botao-formulario">Entrar</button>
-                </form>
-            </div>
-
-            <div id="perfil-usuario" class="formulario-inativo">
-                <h2>👤 Meu Perfil</h2>
-                <div class="info-usuario">
-                    <p><strong>Nome:</strong> <span id="perfil-nome"></span></p>
-                    <p><strong>Registro:</strong> <span id="perfil-registro"></span></p>
-                </div>
-                <div class="acoes-perfil">
-                    <button class="botao-formulario botao-pedidos-ativo" onclick="acompanharPedido()">📱 Meus Pedidos</button>
-                    <button class="botao-formulario botao-historico" onclick="abrirHistoricoPedidos()">📋 Histórico</button>
-                    <button class="botao-formulario botao-sair" onclick="fazerLogout()">Sair</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="modal-nome-completo" class="modal-usuario">
-        <div class="conteudo-modal-usuario">
-            <h2>📝 Complete seu Cadastro</h2>
-            <p class="descricao-cadastro">Registro não encontrado. Para continuar, informe seu nome completo:</p>
-            <form id="form-nome-completo" onsubmit="completarCadastro(event)">
-                <div class="grupo-input">
-                    <input type="text" id="nome-completo" placeholder="Nome completo" required minlength="3">
-                </div>
-                <div class="botoes-cadastro">
-                    <button type="button" class="botao-formulario botao-cancelar" onclick="cancelarCadastro()">Cancelar</button>
-                    <button type="submit" class="botao-formulario">Confirmar</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <div id="modal-pedido-finalizado" class="modal-usuario">
-        <div class="conteudo-modal-pedido">
-            <h2>🎉 Pedido Realizado!</h2>
-            <div class="info-pedido">
-                <div class="numero-pedido">
-                    <span>Pedido #</span><span id="numero-pedido-display">000001</span>
-                </div>
-                <div class="status-pedido">
-                    <span class="status preparando" id="status-atual">🍳 Preparando</span>
-                </div>
-            </div>
-            
-            <div class="qr-code-section">
-                <h3>📱 Para Pagamento e Retirada</h3>
-                <div class="qr-container">
-                    <canvas id="qrcode-canvas"></canvas>
-                </div>
-                <p class="instrucoes-qr">
-                    <strong>🏪 Apresente este QR Code no caixa para:</strong><br>
-                    • Efetuar o pagamento<br>
-                    • Retirar seu pedido quando estiver pronto
-                </p>
-            </div>
-            
-            <div class="detalhes-pedido">
-                <div class="cliente-pedido">
-                    <h3>👤 Cliente</h3>
-                    <p><strong>Nome:</strong> <span id="cliente-nome"></span></p>
-                    <p><strong>Registro:</strong> <span id="cliente-registro"></span></p>
-                </div>
-                
-                <div class="itens-pedido">
-                    <h3>🍽️ Itens do Pedido</h3>
-                    <div id="lista-itens-pedido"></div>
-                </div>
-                
-                <div class="total-pedido">
-                    <h3>💰 Total: R$ <span id="total-pedido-display">0,00</span></h3>
-                </div>
-                
-                <div class="tempo-estimado">
-                    <h3>⏱️ Tempo Estimado</h3>
-                    <p class="tempo-preparo">15-20 minutos</p>
-                </div>
-            </div>
-            
-            <div class="acoes-pedido">
-                <button class="botao-formulario botao-acompanhar" onclick="acompanharPedido()">📱 Acompanhar Pedido</button>
-                <button class="botao-formulario botao-ok" onclick="fecharModalPedido()">OK</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="modal-historico-pedidos" class="modal-usuario">
-        <div class="conteudo-modal-historico">
-            <div class="cabecalho-historico">
-                <h2>📋 Meus Pedidos</h2>
-                <span class="fechar-modal" onclick="fecharHistoricoPedidos()">&times;</span>
-            </div>
-            
-            <div id="lista-historico-pedidos" class="lista-historico">
-                <p class="sem-pedidos">Você ainda não fez nenhum pedido.</p>
-            </div>
-        </div>
-    </div>
-
-    <div id="modal-acompanhar-pedido" class="modal-usuario">
-        <div class="conteudo-modal-acompanhar">
-            <div class="cabecalho-acompanhar">
-                <h2>📱 Acompanhar Pedidos</h2>
-                <span class="fechar-modal" onclick="fecharAcompanharPedido()">&times;</span>
-            </div>
-            
-            <div id="pedidos-em-aberto" class="pedidos-em-aberto">
-                <p class="sem-pedidos-abertos">Nenhum pedido em aberto no momento.</p>
-            </div>
-        </div>
-    </div>
-
-    <button class="botao-carrinho-flutuante" onclick="alternarCarrinho()" id="botao-carrinho-flutuante">
-        <span class="icone-carrinho">🛒</span>
-        <span class="contador-carrinho" id="cart-count">0</span>
-    </button>
-
-    <main class="conteudo-principal">
-        <section id="entradas" class="secao-menu">
-            <h2>🥗 Entrada</h2>
-            <div class="itens-menu">
-                <div class="item-menu">
-                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=300&h=200&fit=crop&crop=center" alt="Salada Verde" class="imagem-menu">
-                    <h3>Salada Verde</h3>
-                    <p>Alface, rúcula, tomate cereja e pepino</p>
-                    <span class="preco">R$ 3,50</span>
-                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Salada Verde', 3.50)">Adicionar ao Carrinho</button>
-                </div>
-                <div class="item-menu">
-                    <img src="https://images.unsplash.com/photo-1505253213348-cd54c92b37ea?w=300&h=200&fit=crop&crop=center" alt="Salada de Batata" class="imagem-menu">
-                    <h3>Salada de Batata</h3>
-                    <p>Batata cozida, maionese, cenoura e ervilha</p>
-                    <span class="preco">R$ 4,00</span>
-                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Salada de Batata', 4.00)">Adicionar ao Carrinho</button>
                 </div>
             </div>
         </section>
 
-        <section id="pratos-principais" class="secao-menu">
-            <h2>🍖 Prato Principal</h2>
-            <div class="itens-menu">
-                <div class="item-menu destaque">
-                    <img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=300&h=200&fit=crop&crop=center" alt="Filé de Frango Grelhado" class="imagem-menu">
-                    <h3>Filé de Frango Grelhado</h3>
-                    <p>Frango grelhado com temperos especiais</p>
-                    <span class="preco">R$ 12,00</span>
-                    <span class="distintivo">Mais Pedido</span>
-                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Filé de Frango Grelhado', 12.00)">Adicionar ao Carrinho</button>
+        <!-- AVALIAÇÕES (RF10) -->
+        <section id="avaliacoes" class="card">
+            <div class="row">
+                <h2>Avaliações</h2><button class="btn ghost small" data-back="home" type="button">← Voltar</button>
+            </div>
+            <div id="aval-list" class="list"></div>
+        </section>
+
+        <!-- HISTÓRICO (RF12) -->
+        <section id="historico" class="card">
+            <div class="row">
+                <h2>Histórico de Pedidos</h2><button class="btn ghost small" data-back="home" type="button">←
+                    Voltar</button>
+            </div>
+            <div id="hist-list" class="list"></div>
+        </section>
+
+        <!-- RESERVAS (RF7) -->
+        <section id="reservas" class="card">
+            <div class="row">
+                <h2>Reservas de Mesa</h2><button class="btn ghost small" data-back="home" type="button">←
+                    Voltar</button>
+            </div>
+            <div class="twoCol">
+                <div>
+                    <h3>Criar/Cancelar Reserva</h3>
+                    <div class="form">
+                        <label>Mesa <select id="res-mesa"></select></label>
+                        <label>Data <input id="res-data" type="date"></label>
+                        <label>Hora <input id="res-hora" type="time"></label>
+                        <label>Duração
+                            <select id="res-dur">
+                                <option value="30">30 minutos</option>
+                                <option value="60">60 minutos</option>
+                                <option value="90">90 minutos</option>
+                            </select>
+                        </label>
+                        <label>Pessoas <input id="res-pessoas" type="number" min="1" max="8" value="1"></label>
+                        <div class="row">
+                            <button id="res-criar" class="btn" type="button">Reservar</button>
+                            <button id="res-cancelar" class="btn ghost" type="button">Cancelar minha reserva desta
+                                mesa</button>
+                            <button id="res-checkin" class="btn ghost" type="button">Confirmar chegada
+                                (check-in)</button>
+                        </div>
+                        <p class="smallnote">No-show: reservas expiram após 10 minutos do início se não houver check-in.
+                        </p>
+                    </div>
                 </div>
-                <div class="item-menu">
-                    <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=300&h=200&fit=crop&crop=center" alt="Carne Assada" class="imagem-menu">
-                    <h3>Carne Assada</h3>
-                    <p>Carne bovina assada no forno com molho especial</p>
-                    <span class="preco">R$ 14,00</span>
-                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Carne Assada', 14.00)">Adicionar ao Carrinho</button>
-                </div>
-                <div class="item-menu">
-                    <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=300&h=200&fit=crop&crop=center" alt="Peixe ao Molho" class="imagem-menu">
-                    <h3>Peixe ao Molho</h3>
-                    <p>Filé de peixe com molho de tomate e ervas</p>
-                    <span class="preco">R$ 13,50</span>
-                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Peixe ao Molho', 13.50)">Adicionar ao Carrinho</button>
-                </div>
-                <div class="item-menu vegetariano">
-                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=300&h=200&fit=crop&crop=center" alt="Lasanha de Berinjela" class="imagem-menu">
-                    <h3>Lasanha de Berinjela</h3>
-                    <p>Lasanha vegetarianoa com queijo e molho de tomate</p>
-                    <span class="preco">R$ 11,00</span>
-                    <span class="badge vegetariano-badge">Vegetariano</span>
-                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Lasanha de Berinjela', 11.00)">Adicionar ao Carrinho</button>
+                <div>
+                    <h3>Mapa / Lotação (tempo real)</h3>
+                    <div id="res-list" class="list"></div>
                 </div>
             </div>
         </section>
 
-        <section id="acompanhamentos" class="secao-menu">
-            <h2>🍚 Acompanhamentos</h2>
-            <div class="item-menus">
-                <div class="item-menu">
-                    <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=300&h=200&fit=crop&crop=center" alt="Arroz Branco" class="imagem-menu">
-                    <h3>Arroz Branco</h3>
-                    <p>Arroz tradicional temperado</p>
-                    <span class="preco">R$ 2,50</span>
-                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Arroz Branco', 2.50)">Adicionar ao Carrinho</button>
+        <!-- FUNCIONÁRIO (RF2, RF4, RF5, RF6, RF13) -->
+        <section id="func" class="card">
+            <div class="row">
+                <h2>Painel do Funcionário</h2><button class="btn ghost small" data-back="home" type="button">←
+                    Voltar</button>
+            </div>
+            <div class="tabs" id="func-tabs">
+                <button class="tab active" data-tab="f-cardapio" type="button">Cardápio</button>
+                <button class="tab" data-tab="f-pedidos" type="button">Pedidos</button>
+                <button class="tab" data-tab="f-estoque" type="button">Estoque (Insumos)</button>
+                <button class="tab" data-tab="f-alertas" type="button">Alertas</button>
+            </div>
+            <div id="f-cardapio" class="tabPanel active">
+                <div class="row">
+                    <h3>Itens do dia</h3>
+                    <div class="row" style="gap:6px">
+                        <label class="muted">Dia:</label>
+                        <select id="f-day"></select>
+                    </div>
                 </div>
-                <div class="item-menu">
-                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=300&h=200&fit=crop&crop=center" alt="Feijão Preto" class="imagem-menu">
-                    <h3>Feijão Preto</h3>
-                    <p>Feijão temperado com bacon e temperos</p>
-                    <span class="preco">R$ 3,00</span>
-                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Feijão Preto', 3.00)">Adicionar ao Carrinho</button>
+                <div id="f-menu" class="list"></div>
+                <h3>Novo/Editar</h3>
+                <div class="form">
+                    <input id="mNome" placeholder="Nome">
+                    <input id="mDesc" placeholder="Descrição (prato/acompanhamentos/sobremesa)">
+                    <input id="mPreco" placeholder="Preço">
+                    <input id="mEstoque" placeholder="Estoque (porções)">
+                    <input id="mRecipe" placeholder="Receita (insumoId:quantidade; insumoId:quantidade)">
+                    <button id="mSalvar" class="btn" type="button">Salvar</button>
                 </div>
-                <div class="item-menu">
-                    <img src="https://images.unsplash.com/photo-1553978297-833d09932d39?w=300&h=200&fit=crop&crop=center" alt="Purê de Batata" class="imagem-menu">
-                    <h3>Purê de Batata</h3>
-                    <p>Purê cremoso de batata com manteiga</p>
-                    <span class="preco">R$ 4,50</span>
-                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Purê de Batata', 4.50)">Adicionar ao Carrinho</button>
+            </div>
+            <div id="f-pedidos" class="tabPanel">
+                <h3>Pedidos</h3>
+                <div id="f-orders" class="list"></div>
+            </div>
+            <div id="f-estoque" class="tabPanel">
+                <div class="row">
+                    <h3>Insumos</h3><button id="inv-add" class="btn small" type="button">Novo insumo</button>
                 </div>
-                <div class="item-menu">
-                    <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=300&h=200&fit=crop&crop=center" alt="Legumes Refogados" class="imagem-menu">
-                    <h3>Legumes Refogados</h3>
-                    <p>Mix de legumes frescos refogados</p>
-                    <span class="preco">R$ 5,00</span>
-                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Legumes Refogados', 5.00)">Adicionar ao Carrinho</button>
-                </div>
+                <div id="f-stock" class="list"></div>
+            </div>
+            <div id="f-alertas" class="tabPanel">
+                <h3>Alertas de Estoque e Validade</h3>
+                <div id="alert-list" class="list"></div>
             </div>
         </section>
 
-        <section id="sobremesas" class="secao-menu">
-            <h2>🍰 Sobremesas</h2>
-            <div class="item-menus">
-                <div class="item-menu">
-                    <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=300&h=200&fit=crop&crop=center" alt="Pudim de Leite" class="imagem-menu">
-                    <h3>Pudim de Leite</h3>
-                    <p>Pudim caseiro com calda de caramelo</p>
-                    <span class="preco">R$ 4,50</span>
-                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Pudim de Leite', 4.50)">Adicionar ao Carrinho</button>
+        <!-- ADMIN (RF8, RF9, RF12) -->
+        <section id="admin" class="card">
+            <div class="row">
+                <h2>Administração</h2><button class="btn ghost small" data-back="home" type="button">← Voltar</button>
+            </div>
+            <div class="tabs" id="adm-tabs">
+                <button class="tab active" data-tab="a-usuarios" type="button">Usuários</button>
+                <button class="tab" data-tab="a-relatorios" type="button">Relatórios</button>
+            </div>
+            <div id="a-usuarios" class="tabPanel active">
+                <div id="users-list" class="list"></div>
+            </div>
+            <div id="a-relatorios" class="tabPanel">
+                <div class="kpi">
+                    <div class="card">
+                        <h3>Total de Vendas</h3>
+                        <div id="kpi-vendas" class="kpi-num">R$ 0,00</div>
+                    </div>
+                    <div class="card">
+                        <h3>Pedidos (30 dias)</h3>
+                        <div id="kpi-pedidos" class="kpi-num">0</div>
+                    </div>
+                    <div class="card">
+                        <h3>Pratos mais pedidos</h3>
+                        <div id="kpi-top" class="list"></div>
+                    </div>
                 </div>
-                <div class="item-menu">
-                    <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=300&h=200&fit=crop&crop=center" alt="Gelatina" class="imagem-menu">
-                    <h3>Gelatina</h3>
-                    <p>Gelatina colorida sabor morango</p>
-                    <span class="preco">R$ 2,00</span>
-                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Gelatina', 2.00)">Adicionar ao Carrinho</button>
+                <div class="row" style="margin-top:10px">
+                    <button id="exp-csv" class="btn small" type="button">Exportar CSV</button>
+                    <button id="print-pdf" class="btn small" type="button">Imprimir (PDF)</button>
                 </div>
-                <div class="item-menu">
-                    <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=300&h=200&fit=crop&crop=center" alt="Fruta da Época" class="imagem-menu">
-                    <h3>Fruta da Época</h3>
-                    <p>Seleção de frutas frescas da estação</p>
-                    <span class="preco">R$ 3,00</span>
-                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Fruta da Época', 3.00)">Adicionar ao Carrinho</button>
-                </div>
+                <div id="tbl-rel" class="list" style="margin-top:10px"></div>
             </div>
         </section>
 
-        <section id="bebidas" class="secao-menu">
-            <h2>🥤 Bebidas</h2>
-            <div class="item-menus">
-                <div class="item-menu">
-                    <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=300&h=200&fit=crop&crop=center" alt="Suco Natural" class="imagem-menu">
-                    <h3>Suco Natural</h3>
-                    <p>Laranja, limão ou maracujá</p>
-                    <span class="preco">R$ 3,50</span>
-                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Suco Natural', 3.50)">Adicionar ao Carrinho</button>
-                </div>
-                <div class="item-menu">
-                    <img src="https://images.unsplash.com/photo-1581636625402-29b2a704ef13?w=300&h=200&fit=crop&crop=center" alt="Refrigerante" class="imagem-menu">
-                    <h3>Refrigerante</h3>
-                    <p>Coca-Cola, Guaraná ou Sprite</p>
-                    <span class="preco">R$ 4,00</span>
-                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Refrigerante', 4.00)">Adicionar ao Carrinho</button>
-                </div>
-                <div class="item-menu">
-                    <img src="https://images.unsplash.com/photo-1523362628745-0c100150b504?w=300&h=200&fit=crop&crop=center" alt="Água" class="imagem-menu">
-                    <h3>Água</h3>
-                    <p>Água mineral 500ml</p>
-                    <span class="preco">R$ 2,00</span>
-                    <button class="adicionar-carrinho" onclick="adicionarAoCarrinho('Água', 2.00)">Adicionar ao Carrinho</button>
-                </div>
+        <!-- NOTIFICAÇÕES (RF6) -->
+        <section id="notifs" class="card">
+            <div class="row">
+                <h2>Notificações</h2><button class="btn ghost small" data-back="home" type="button">← Voltar</button>
             </div>
-        </section>
-
-        <section id="combos" class="secao-combo">
-            <h2>🍽️ Combos Especiais</h2>
-            <div class="itens-combo">
-                <div class="item-combo">
-                    <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=300&h=200&fit=crop&crop=center" alt="Combo Estudante" class="imagem-combo">
-                    <h3>Combo Estudante</h3>
-                    <p>Prato principal + arroz + feijão + suco</p>
-                    <span class="preco-combo">R$ 18,00</span>
-                    <span class="economia">Economize R$ 3,00!</span>
-                    <button class="botao-combo" onclick="adicionarAoCarrinho('Combo Estudante', 18.00)">Adicionar ao Carrinho</button>
-                </div>
-                <div class="item-combo">
-                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=300&h=200&fit=crop&crop=center" alt="Combo Completo" class="imagem-combo">
-                    <h3>Combo Completo</h3>
-                    <p>Entrada + prato principal + acompanhamento + sobremesa + bebida</p>
-                    <span class="preco-combo">R$ 25,00</span>
-                    <span class="economia">Economize R$ 5,00!</span>
-                    <button class="botao-combo" onclick="adicionarAoCarrinho('Combo Completo', 25.00)">Adicionar ao Carrinho</button>
-                </div>
-            </div>
+            <div id="notif-list" class="list"></div>
         </section>
     </main>
 
-    <footer class="rodape">
-        <div class="informacoes">
-            <h3>📍 Localização</h3>
-            <p>Campus Central - Bloco A, Térreo</p>
-        </div>
-        <div class="informacoes">
-            <h3>🕒 Horário de Funcionamento</h3>
-            <p>Segunda a Sexta: 11:00 - 14:00</p>
-            <p>Sábado: 11:30 - 13:30</p>
-        </div>
-        <div class="informacoes">
-            <h3>📞 Contato</h3>
-            <p>Tel: (11) 1234-5678</p>
-            <p>Email: restaurante@universidade.edu.br</p>
-        </div>
-    </footer>
+    <div id="toast"></div>
+
+    <script src="app.js"></script>
 </body>
+
 </html>
-
-
-
-
