@@ -1,0 +1,404 @@
+/* ===== Tema ===== */
+:root {
+    --brand: #FF8A00;
+    /* laranja */
+    --brand-2: #FFC300;
+    /* amarelo */
+    --bg-1: #FFF7D6;
+    /* amarelo clarinho */
+    --bg-2: #FFF0B3;
+    /* outro tom p/ gradient */
+    --ink: #1A1A1A;
+    --muted: #6B7280;
+    --line: #F1E6B0;
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Arial;
+    background:
+        radial-gradient(1200px 600px at 20% -10%, rgba(255, 195, 0, 0.35), transparent 60%),
+        radial-gradient(900px 500px at 100% 0%, rgba(255, 138, 0, 0.25), transparent 60%),
+        linear-gradient(180deg, var(--bg-1), var(--bg-2));
+}
+
+/* leve textura com “pizza” bem sutil (SVG por data URI) */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .05;
+    background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 85c18-15 42-15 60 0-4 12-16 22-30 22S34 97 30 85z' fill='%23ff8a00'/%3E%3Ccircle cx='45' cy='95' r='4' fill='%23ffc300'/%3E%3Ccircle cx='75' cy='95' r='4' fill='%23ffc300'/%3E%3C/svg%3E");
+    background-size: 180px;
+}
+
+/* ===== Header ===== */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    background: linear-gradient(90deg, var(--brand), var(--brand-2));
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(255, 138, 0, .25);
+}
+
+.brand {
+    font-weight: 900;
+    letter-spacing: .5px;
+    font-size: 18px;
+    filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .15));
+}
+
+#userBadge {
+    color: #fff;
+    opacity: .9
+}
+
+/* botão de sininho */
+#btnNotif {
+    background: rgba(255, 255, 255, .15) !important;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .35) !important;
+}
+
+#notifCount {
+    display: inline-block;
+    min-width: 18px;
+    padding: 0 6px;
+    margin-left: 4px;
+    background: #fff;
+    color: var(--brand);
+    border-radius: 999px;
+    font-weight: 900;
+}
+
+/* ===== Layout geral ===== */
+main {
+    padding: 22px 16px;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 18px;
+    max-width: 1200px;
+    margin: 18px auto;
+    box-shadow: 0 10px 30px rgba(255, 138, 0, .08), 0 4px 12px rgba(0, 0, 0, .04);
+}
+
+h2 {
+    margin: 0 0 8px 0;
+    font-size: 22px;
+}
+
+h3 {
+    margin: 10px 0;
+    font-size: 18px;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.smallnote {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+/* ===== Inputs / Form ===== */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 720px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px 12px 42px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    outline: none;
+    box-shadow: inset 0 1px 0 rgba(255, 195, 0, .2);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #FFD24D;
+    box-shadow: 0 0 0 4px rgba(255, 195, 0, .18), inset 0 1px 0 rgba(255, 195, 0, .25);
+}
+
+/* ícone padrão nos inputs (lápis) */
+input,
+select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='%23ff8a00'%3E%3Cpath d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 14px center;
+    background-size: 20px;
+}
+
+/* ícones contextuais por id */
+#login-cpf,
+#cad-cpf {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='20' height='20' fill='%23ff8a00'%3E%3Cpath d='M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 2.239-7 5v3h14v-3c0-2.761-3.134-5-7-5z'/%3E%3C/svg%3E");
+}
+
+#login-senha,
+#cad-senha,
+#cad-confirm,
+#reset-new,
+#reset-conf {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='%23ff8a00'%3E%3Cpath d='M12 17a2 2 0 102 2 2 2 0 00-2-2zm6-7h-1V7a5 5 0 00-10 0v3H6a2 2 0 00-2 2v9a2 2 0 002 2h12a2 2 0 002-2v-9a2 2 0 00-2-2zm-7 0H9V7a3 3 0 016 0v3h-4z'/%3E%3C/svg%3E");
+}
+
+#cad-email {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='%23ff8a00'%3E%3Cpath d='M12 13L2 6.76V18a2 2 0 002 2h16a2 2 0 002-2V6.76L12 13zM12 11l10-6H2l10 6z'/%3E%3C/svg%3E");
+}
+
+#cad-ra {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='%23ff8a00'%3E%3Cpath d='M21 6H3V4h18v2zm0 2H3v12h18V8zM5 10h8v2H5v-2zm0 4h12v2H5v-2zm0 4h6v2H5v-2z'/%3E%3C/svg%3E");
+}
+
+/* ===== Botões ===== */
+.btn {
+    background: linear-gradient(180deg, var(--brand-2), var(--brand));
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(255, 138, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .4);
+    transition: transform .06s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+.btn:hover {
+    filter: brightness(1.02)
+}
+
+.btn:active {
+    transform: translateY(1px) scale(.99)
+}
+
+.btn.ghost {
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid #FFD24D;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .03);
+}
+
+.btn.small {
+    padding: 8px 10px;
+    border-radius: 10px
+}
+
+/* ===== Pills / Tabs ===== */
+.pillRow {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 10px 0
+}
+
+.pill {
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: 1px solid #FFD24D;
+    background: #FFF8E6;
+    font-weight: 800;
+    cursor: pointer;
+    color: #C16900;
+}
+
+.pill.active {
+    color: #fff;
+    border-color: transparent;
+    background: linear-gradient(180deg, var(--brand-2), var(--brand));
+    box-shadow: 0 6px 16px rgba(255, 138, 0, .25);
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px
+}
+
+.tab {
+    border: 1px solid #FFD24D;
+    border-radius: 12px;
+    padding: 10px 14px;
+    background: #FFF8E6;
+    cursor: pointer;
+    font-weight: 800;
+    color: #C16900;
+}
+
+.tab.active {
+    background: linear-gradient(180deg, var(--brand-2), var(--brand));
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 6px 16px rgba(255, 138, 0, .25);
+}
+
+.tabPanel {
+    display: none
+}
+
+.tabPanel.active {
+    display: block
+}
+
+/* ===== Listas / Itens ===== */
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px
+}
+
+.item {
+    border: 1px dashed #FFE08A;
+    border-radius: 16px;
+    padding: 12px;
+    background: #fffdf5;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.item strong {
+    font-weight: 900
+}
+
+/* atalhos da home (tiles) */
+.grid {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+.shortcut {
+    position: relative;
+    background: linear-gradient(180deg, #FFF 0%, #FFF8E6 100%);
+    color: #C16900;
+    border: 1px solid #FFE08A;
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(255, 138, 0, .1);
+    transition: transform .06s ease;
+}
+
+.shortcut::after {
+    content: "";
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    width: 36px;
+    height: 36px;
+    opacity: .25;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 24 24' fill='%23ff8a00'%3E%3Cpath d='M12 2l9 4v6c0 5-4 9-9 9s-9-4-9-9V6l9-4zm0 4.18L6 8.09V12c0 3.31 2.69 6 6 6s6-2.69 6-6V8.09l-6-1.91zM11 10h2v5h-2v-5zm0-3h2v2h-2V7z'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+.shortcut:hover {
+    transform: translateY(-1px)
+}
+
+/* KPIs / Relatórios */
+.kpi {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px
+}
+
+.kpi .card {
+    margin: 0;
+    border-radius: 18px
+}
+
+.kpi-num {
+    font-size: 26px;
+    font-weight: 900
+}
+
+/* Reservas: badges */
+.badge {
+    font-size: 12px;
+    border: 1px solid #FFD24D;
+    border-radius: 999px;
+    padding: 4px 10px;
+}
+
+.badge.busy {
+    background: #FFE5E5;
+    border-color: #FFC9C9;
+    color: #B00000
+}
+
+.badge.free {
+    background: #E9FFD6;
+    border-color: #C2F1A8;
+    color: #2F7A12
+}
+
+/* Toast */
+#toast {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    z-index: 50;
+    display: none;
+    background: #111;
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 12px;
+    max-width: 70vw;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .25);
+}
+
+/* ===== Regras de seção (fix: visibilidade) ===== */
+#views>section {
+    display: none
+}
+
+#views>section.active {
+    display: block
+}
+
+/* Responsividade */
+@media (max-width:900px) {
+    .twoCol {
+        display: block
+    }
+}
