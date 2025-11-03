@@ -56,12 +56,30 @@ const DAY_LABEL = { segunda: 'Segunda', terca: 'Terça', quarta: 'Quarta', quint
 let activeDayCardapio = DAYS[0], activeDayPedido = DAYS[0], activeDayFunc = DAYS[0];
 const S = { loginRole: 'aluno', regRole: 'aluno', cart: [] };
 
-if (!users.length) {
-    users = [
-        { nome: "Admin RU", cpf: "00000000000", email: "admin@fei.edu.br", ra: "", senha: "123456", perfil: "admin" },
+const adminExists = users.some(u => u.cpf === "admin" && u.perfil === "admin");
+if (!adminExists) {
+    const adminUser = { nome: "Administrador", cpf: "admin", email: "admin@fei.edu.br", ra: "", senha: "admin", perfil: "admin" };
+    const existingAdminIndex = users.findIndex(u => u.cpf === "admin");
+    if (existingAdminIndex >= 0) {
+        users[existingAdminIndex] = adminUser;
+    } else {
+        users.push(adminUser);
+    }
+    save(K.USERS, users);
+}
+
+if (!users.length || users.length === 1) {
+    const defaultUsers = [
         { nome: "Funcionário RU", cpf: "11111111111", email: "func@fei.edu.br", ra: "", senha: "123456", perfil: "funcionario" },
         { nome: "Aluno Teste", cpf: "22222222222", email: "aluno@fei.edu.br", ra: "22.223.082-3", senha: "123456", perfil: "aluno" },
-    ]; save(K.USERS, users);
+    ];
+    
+    defaultUsers.forEach(defaultUser => {
+        if (!users.some(u => u.cpf === defaultUser.cpf)) {
+            users.push(defaultUser);
+        }
+    });
+    save(K.USERS, users);
 }
 if (!menuByDay) {
     menuByDay = {
@@ -123,6 +141,30 @@ const can = view => {
     };
     return !ACL[view] || (me && ACL[view].includes(me.perfil));
 };
+
+function isCurrentUserAdmin() {
+    return me && me.perfil === 'admin';
+}
+
+function updateCadastroOptions() {
+    const adminOnlyElements = document.querySelectorAll('#regRole .admin-only');
+    
+    if (isCurrentUserAdmin()) {
+        adminOnlyElements.forEach(element => {
+            element.style.display = 'block';
+        });
+    } else {
+        adminOnlyElements.forEach(element => {
+            element.style.display = 'none';
+        });
+        
+        const alunoButton = document.querySelector('#regRole [data-role="aluno"]');
+        const pills = document.querySelectorAll('#regRole .pill');
+        pills.forEach(p => p.classList.remove('active'));
+        if (alunoButton) alunoButton.classList.add('active');
+        S.regRole = 'aluno';
+    }
+}
 function show(id) {
     if (['home', 'cardapio', 'semana', 'pedido', 'avaliacoes', 'historico', 'reservas', 'func', 'admin', 'notifs'].includes(id)) {
         if (!me) id = 'login';
@@ -143,6 +185,7 @@ function show(id) {
     if (id === 'func') { renderFuncTabs(); renderFuncDay(); renderFuncCardapio(); renderFuncPedidos(); renderFuncEstoque(); renderAlertas(); }
     if (id === 'admin') { renderAdminTabs(); renderUsers(); renderRelatorios(); }
     if (id === 'notifs') { renderNotifs(); }
+    if (id === 'cadastro') { updateCadastroOptions(); }
 }
 
 /* ===== RF1 Login/Cadastro/Reset ===== */
@@ -164,6 +207,11 @@ $('#btnCadastrar').onclick = () => {
     const ra = $('#cad-ra').value.trim();
     const senha = $('#cad-senha').value, conf = $('#cad-confirm').value;
     const perfil = S.regRole;
+    
+    if ((perfil === 'funcionario' || perfil === 'admin') && !isCurrentUserAdmin()) {
+        return alert('Apenas administradores podem criar contas de funcionário ou administrador.');
+    }
+    
     if (!nome || !cpf || !email || !senha) return alert('Preencha nome, CPF, e-mail e senha.');
     if (perfil === 'aluno' && !ra) return alert('RA é obrigatório para Aluno.');
     if (!/@fei\.edu\.br$/i.test(email)) return alert('Use e-mail institucional @fei.edu.br.');
@@ -176,9 +224,17 @@ $('#btnLogin').onclick = () => {
     const cpf = $('#login-cpf').value.trim(), senha = $('#login-senha').value;
     const u = users.find(x => x.cpf === cpf && x.senha === senha); if (!u) return alert('CPF ou senha inválidos.');
     if (u.perfil !== S.loginRole) return alert(`Este CPF é do perfil "${u.perfil}". Selecione o perfil correto.`);
-    me = u; save(K.SESSION, me); show('home');
+    me = u; save(K.SESSION, me); 
+    updateCadastroOptions();
+    show('home');
 };
-$('#sair').onclick = () => { localStorage.removeItem(K.SESSION); me = null; S.cart = []; show('login'); };
+$('#sair').onclick = () => { 
+    localStorage.removeItem(K.SESSION); 
+    me = null; 
+    S.cart = []; 
+    updateCadastroOptions();
+    show('login'); 
+};
 $('#forgot').onclick = () => {
     const email = prompt('Informe seu e-mail institucional (@fei.edu.br):'); if (!email) return;
     const u = users.find(x => x.email.toLowerCase() === email.toLowerCase()); if (!u || !/@fei\.edu\.br$/i.test(email)) return alert('E-mail institucional não encontrado.');
@@ -206,9 +262,19 @@ function renderHome() {
     const atalhos = $('#atalhos'); atalhos.innerHTML = '';
     const aluno = [['Cardápio', 'cardapio'], ['Fazer Pedido', 'pedido'], ['Avaliações', 'avaliacoes'], ['Histórico', 'historico'], ['Reservas', 'reservas'], ['Notificações', 'notifs']];
     const func = [['Painel do Funcionário', 'func'], ...aluno];
-    const adm = [...func, ['Administração', 'admin']];
+    const adm = [...func, ['Administração', 'admin'], ['Criar Contas', () => { show('admin'); setTimeout(() => { $('#adm-tabs [data-tab="a-criar-conta"]').click(); }, 100); }]];
     const items = me.perfil === 'admin' ? adm : me.perfil === 'funcionario' ? func : aluno;
-    for (const [label, view] of items) { const d = document.createElement('div'); d.className = 'shortcut'; d.textContent = label; d.onclick = () => show(view); atalhos.appendChild(d); }
+    for (const [label, view] of items) { 
+        const d = document.createElement('div'); 
+        d.className = 'shortcut'; 
+        d.textContent = label; 
+        if (typeof view === 'function') {
+            d.onclick = view;
+        } else {
+            d.onclick = () => show(view);
+        }
+        atalhos.appendChild(d); 
+    }
 }
 
 /* ===== RF2 Cardápio ===== */
@@ -613,8 +679,77 @@ function renderAdminTabs() {
         const b = e.target.closest('.tab'); if (!b) return;
         $$('#admin .tab').forEach(x => x.classList.remove('active')); b.classList.add('active');
         const id = b.dataset.tab; $$('#admin .tabPanel').forEach(p => p.classList.remove('active')); $('#' + id).classList.add('active');
+        if (id === 'a-criar-conta') {
+            setupAdminCreateAccount();
+        }
     };
 }
+
+let adminRegRole = 'aluno';
+
+function setupAdminCreateAccount() {
+    $('#adminRegRole').onclick = (e) => {
+        const b = e.target.closest('.pill'); if (!b) return;
+        $('#adminRegRole .active')?.classList.remove('active'); 
+        b.classList.add('active');
+        adminRegRole = b.dataset.role;
+    };
+    
+    $('#admin-cad-nome').value = '';
+    $('#admin-cad-cpf').value = '';
+    $('#admin-cad-email').value = '';
+    $('#admin-cad-ra').value = '';
+    $('#admin-cad-senha').value = '';
+    $('#admin-cad-confirm').value = '';
+    
+    $('#adminRegRole .active')?.classList.remove('active');
+    $('#adminRegRole [data-role="aluno"]').classList.add('active');
+    adminRegRole = 'aluno';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const adminBtnCadastrar = document.getElementById('adminBtnCadastrar');
+    if (adminBtnCadastrar) {
+        adminBtnCadastrar.onclick = () => {
+            if (!isCurrentUserAdmin()) {
+                return alert('Acesso negado. Apenas administradores podem criar contas.');
+            }
+            
+            const nome = $('#admin-cad-nome').value.trim();
+            const cpf = $('#admin-cad-cpf').value.trim();
+            const email = $('#admin-cad-email').value.trim();
+            const ra = $('#admin-cad-ra').value.trim();
+            const senha = $('#admin-cad-senha').value;
+            const conf = $('#admin-cad-confirm').value;
+            const perfil = adminRegRole;
+            
+            if (!nome || !cpf || !email || !senha) {
+                return alert('Preencha nome, CPF, e-mail e senha.');
+            }
+            if (perfil === 'aluno' && !ra) {
+                return alert('RA é obrigatório para Aluno.');
+            }
+            if (!/@fei\.edu\.br$/i.test(email)) {
+                return alert('Use e-mail institucional @fei.edu.br.');
+            }
+            if (senha !== conf) {
+                return alert('As senhas não conferem.');
+            }
+            if (users.some(u => u.cpf === cpf)) {
+                return alert('CPF já cadastrado.');
+            }
+            
+            users.push({ nome, cpf, email, ra, senha, perfil }); 
+            save(K.USERS, users);
+            
+            alert(`Conta criada com sucesso!\nNome: ${nome}\nPerfil: ${perfil.toUpperCase()}`);
+            
+            setupAdminCreateAccount();
+            
+            renderUsers();
+        };
+    }
+});
 function renderUsers() {
     const wrap = $('#users-list'); wrap.innerHTML = '';
     users.forEach(u => {
@@ -675,6 +810,7 @@ window.addEventListener('storage', ev => {
 window.addEventListener('DOMContentLoaded', () => {
     $$('#views [data-back]').forEach(b => b.addEventListener('click', () => show(b.dataset.back || 'home')));
     updateNotifBadge();
+    updateCadastroOptions();
     const dow = new Date().getDay(); // 1..5
     if (dow >= 1 && dow <= 5) {
         activeDayCardapio = ['segunda', 'terca', 'quarta', 'quinta', 'sexta'][dow - 1];

@@ -34,7 +34,8 @@
                     <button id="goCadastro" class="btn ghost" type="button">Criar conta</button>
                     <button id="forgot" class="btn ghost" type="button">Esqueci minha senha</button>
                 </div>
-                <p class="smallnote">A recuperação envia um “link” para seu e-mail institucional (simulado).</p>
+                <p class="smallnote">A recuperação envia um "link" para seu e-mail institucional (simulado).</p>
+                <p class="smallnote"><strong>Admin padrão:</strong> CPF: admin | Senha: admin</p>
             </div>
         </section>
 
@@ -60,8 +61,8 @@
             </div>
             <div class="pillRow" id="regRole">
                 <button class="pill active" data-role="aluno" type="button">Aluno</button>
-                <button class="pill" data-role="funcionario" type="button">Funcionário</button>
-                <button class="pill" data-role="admin" type="button">Administrador</button>
+                <button class="pill admin-only" data-role="funcionario" type="button" style="display: none;">Funcionário</button>
+                <button class="pill admin-only" data-role="admin" type="button" style="display: none;">Administrador</button>
             </div>
             <div class="form">
                 <input id="cad-nome" placeholder="Nome completo">
@@ -244,10 +245,28 @@
             </div>
             <div class="tabs" id="adm-tabs">
                 <button class="tab active" data-tab="a-usuarios" type="button">Usuários</button>
+                <button class="tab" data-tab="a-criar-conta" type="button">Criar Conta</button>
                 <button class="tab" data-tab="a-relatorios" type="button">Relatórios</button>
             </div>
             <div id="a-usuarios" class="tabPanel active">
                 <div id="users-list" class="list"></div>
+            </div>
+            <div id="a-criar-conta" class="tabPanel">
+                <h3>Criar Nova Conta</h3>
+                <div class="pillRow" id="adminRegRole">
+                    <button class="pill active" data-role="aluno" type="button">Aluno</button>
+                    <button class="pill" data-role="funcionario" type="button">Funcionário</button>
+                    <button class="pill" data-role="admin" type="button">Administrador</button>
+                </div>
+                <div class="form">
+                    <input id="admin-cad-nome" placeholder="Nome completo">
+                    <input id="admin-cad-cpf" placeholder="CPF">
+                    <input id="admin-cad-email" placeholder="E-mail institucional (@fei.edu.br)">
+                    <input id="admin-cad-ra" placeholder="RA/Matrícula (obrigatório para Aluno)">
+                    <input id="admin-cad-senha" type="password" placeholder="Senha">
+                    <input id="admin-cad-confirm" type="password" placeholder="Confirmar senha">
+                    <button id="adminBtnCadastrar" class="btn" type="button">Criar Conta</button>
+                </div>
             </div>
             <div id="a-relatorios" class="tabPanel">
                 <div class="kpi">
